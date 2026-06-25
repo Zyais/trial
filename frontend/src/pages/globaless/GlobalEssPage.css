@@ -1,0 +1,162 @@
+.ess-page {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  background: #1a3a5c;
+  position: relative;
+}
+.ess-page::before {
+  content: "";
+  position: absolute; inset: 50px 0 0;
+  background:
+    radial-gradient(circle at 20% 60%, rgba(245, 176, 0, 0.25), transparent 35%),
+    radial-gradient(circle at 80% 40%, rgba(196, 26, 26, 0.20), transparent 40%),
+    radial-gradient(circle at 50% 90%, rgba(31, 111, 235, 0.30), transparent 40%),
+    linear-gradient(135deg, #1a3a5c 0%, #2c5278 100%);
+  z-index: 0;
+}
+
+.ess-subbar {
+  background: #000;
+  color: #d9e0ec;
+  font-size: 12px;
+  padding: 4px 16px;
+  display: flex; align-items: center; gap: 12px;
+  position: relative; z-index: 1;
+}
+.ess-subbar-link { cursor: pointer; }
+.ess-subbar-divider { color: #555; }
+.ess-spacer { flex: 1; }
+
+.ess-bluebar {
+  background: linear-gradient(180deg, #1f5cb5 0%, #2273d3 100%);
+  color: #fff;
+  padding: 8px 16px;
+  display: flex; align-items: center; gap: 16px;
+  font-size: 14px;
+  position: relative; z-index: 1;
+}
+.ess-logo {
+  font-family: Impact, sans-serif;
+  font-style: italic; font-size: 22px;
+  background: linear-gradient(180deg, #f5d030 0%, #c41a1a 100%);
+  padding: 2px 12px;
+  border-radius: 14px;
+  color: #fff;
+  text-shadow: 1px 1px 0 #c41a1a;
+}
+.ess-globe { font-size: 16px; }
+.ess-title { font-weight: 600; font-size: 16px; }
+
+.ess-main {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  flex: 1;
+  position: relative; z-index: 1;
+}
+
+.ess-side {
+  background: rgba(255,255,255,0.96);
+  padding: 14px 0;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.ess-search {
+  display: flex; gap: 4px;
+  padding: 0 12px;
+  margin-bottom: 8px;
+}
+.ess-search input {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid var(--border-1);
+  border-radius: 3px;
+  font-size: 12px;
+}
+.ess-search button {
+  background: var(--ulti-primary);
+  padding: 6px 10px;
+  border-radius: 3px;
+}
+.ess-side-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--text-1);
+  cursor: pointer;
+}
+.ess-side-item:hover { background: var(--surface-1); }
+
+.ess-content {
+  padding: 20px 30px;
+  color: #fff;
+}
+.ess-content-head {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 6px;
+}
+.ess-content h2 { margin: 0; font-size: 24px; font-weight: 500; }
+.ess-actions { display: flex; gap: 8px; align-items: center; }
+.ess-take-tour {
+  background: #fff;
+  color: var(--text-1);
+  padding: 8px 14px;
+  border-radius: 4px;
+  font-size: 13px;
+  display: inline-flex; align-items: center; gap: 6px;
+  cursor: pointer;
+}
+.ess-icon-circle {
+  background: #fff;
+  border-radius: 50%;
+  width: 32px; height: 32px;
+  display: inline-flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.ess-icon-circle::after {
+  content: ""; position: absolute; top: 4px; right: 6px;
+  width: 6px; height: 6px;
+  background: #c41a1a;
+  border-radius: 50%;
+}
+
+.ess-customize {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 16px;
+  font-size: 13px;
+  margin: 12px 0 20px;
+  cursor: pointer;
+}
+
+.ess-tile-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  max-width: 720px;
+}
+.ess-tile {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  color: #fff;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 14px;
+  text-align: left;
+  transition: 0.15s;
+}
+.ess-tile:not(:disabled):hover { transform: translateY(-2px); box-shadow: var(--shadow-2); }
+.ess-tile.placeholder {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.35);
+  color: rgba(255,255,255,0.65);
+  cursor: not-allowed;
+}
+.ess-tile-label { font-size: 13px; font-weight: 500; line-height: 1.3; }
+.ess-tile-icon { align-self: flex-end; }
+
+@media (max-width: 900px) {
+  .ess-main { grid-template-columns: 1fr; }
+  .ess-tile-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.ess-logo-img { height: 26px; display: block; }

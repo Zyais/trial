@@ -1,0 +1,129 @@
+/* ============================================================================
+   Ultimatix Design System
+   ----------------------------------------------------------------------------
+   Tokens, resets, and shared primitives. Page-specific styles live next to
+   each page component.
+   ============================================================================ */
+
+:root {
+  /* Brand */
+  --ulti-red:        #c41a1a;
+  --ulti-yellow:     #f5d030;
+  --ulti-primary:    #1f6feb;
+  --ulti-primary-d:  #1857c4;
+  --ulti-dark-blue:  #0a3d7c;
+
+  /* Surface */
+  --surface-0:       #ffffff;
+  --surface-1:       #f6f7fb;
+  --surface-2:       #eef0f5;
+  --surface-3:       #e3e7ef;
+
+  /* Header / nav */
+  --top-bar-bg:      #000000;
+  --top-bar-fg:      #ffffff;
+  --sub-bar-bg:      #2b2b2b;
+
+  /* Text */
+  --text-1:          #0f1525;
+  --text-2:          #475067;
+  --text-3:          #7d869a;
+
+  /* Status */
+  --ok:              #1f9d55;
+  --warn:            #e2a503;
+  --err:             #d83030;
+
+  /* Borders */
+  --border-1:        #e1e5ee;
+  --border-2:        #c9d0dc;
+
+  /* Shadow */
+  --shadow-1:        0 1px 2px rgba(15, 21, 37, 0.05),
+                     0 1px 3px rgba(15, 21, 37, 0.08);
+  --shadow-2:        0 4px 12px rgba(15, 21, 37, 0.10);
+  --shadow-3:        0 14px 40px rgba(15, 21, 37, 0.18);
+
+  /* Radii */
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  background: var(--surface-1);
+  color: var(--text-1);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--ulti-primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+input, select, textarea {
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text-1);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid rgba(31, 111, 235, 0.35);
+  outline-offset: 1px;
+}
+
+/* Reusable button */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--r-md);
+  font-size: 13px; font-weight: 500;
+  background: var(--surface-2);
+  color: var(--text-1);
+  transition: all 0.15s;
+}
+.btn:hover { background: var(--surface-3); }
+.btn.primary {
+  background: var(--ulti-primary);
+  color: #fff;
+}
+.btn.primary:hover { background: var(--ulti-primary-d); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Card */
+.card {
+  background: var(--surface-0);
+  border: 1px solid var(--border-1);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-1);
+}
+
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.fade-in { animation: fadeIn 0.2s ease-out; }
+
+/* Scrollbar polish */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--border-2);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--text-3); }

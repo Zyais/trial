@@ -1,0 +1,39 @@
+.auth-page { min-height: 100vh; background: #fff; display: flex; flex-direction: column; }
+.auth-top-strip { height: 22px; background: #c9d0dc; }
+.auth-shell { display: flex; flex: 1; }
+
+.auth-left {
+  flex: 1;
+  background: linear-gradient(180deg, #0a3d7c 0%, #195fb0 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.auth-illustration { max-width: 70%; opacity: 0.95; }
+
+.auth-right {
+  flex: 1;
+  display: flex; align-items: center; justify-content: center;
+  padding: 40px;
+}
+.auth-card {
+  display: flex; flex-direction: column; gap: 30px;
+  align-items: center;
+  width: 100%;
+  max-width: 380px;
+}
+.auth-ultimatix-logo { width: 200px; }
+.auth-prompt { font-size: 16px; color: var(--text-2); margin: 0; }
+
+.auth-method-buttons { display: flex; gap: 14px; }
+.auth-method-btn {
+  padding: 12px 28px;
+  background: var(--ulti-dark-blue);
+  color: #fff;
+  border-radius: var(--r-sm);
+  font-weight: 500;
+  font-size: 14px;
+  min-width: 130px;
+  transition: 0.15s;
+}
+.auth-method-btn:hover { background: #08316a; transform: translateY(-1px); }
+
+.auth-links { display: flex; gap: 16px; font-size: 13px; }

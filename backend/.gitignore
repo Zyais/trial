@@ -1,0 +1,4 @@
+venv/
+global_documents/
+sample_pdfs/
+__pycache__/

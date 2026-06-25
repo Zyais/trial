@@ -1,0 +1,24 @@
+.dp-page{min-height:100vh;display:flex;flex-direction:column;background:#fff;}
+.dp-subbar{background:#2b2b2b;color:#fff;display:flex;align-items:center;gap:14px;padding:8px 18px;font-size:14px;}
+.dp-folder{font-size:16px;}
+.dp-sub-link{font-size:13px;color:#ccc;}
+.dp-ribbon{background:linear-gradient(90deg,#2aa9c0 0%,#3cc7d4 100%);color:#fff;display:flex;gap:24px;padding:12px 24px;font-size:14px;font-weight:500;}
+.dp-spacer{flex:1;}
+.dp-body{display:grid;grid-template-columns:240px 1fr;flex:1;}
+.dp-side{background:#f7f7f9;border-right:1px solid var(--border-1);padding:0 0 20px;}
+.dp-side-head{display:flex;align-items:center;gap:8px;padding:14px 16px;font-weight:600;font-size:14px;border-bottom:1px solid var(--border-1);background:#fff;}
+.dp-group{padding:8px 0;}
+.dp-group-title{padding:6px 16px;font-size:13px;font-weight:600;color:var(--ulti-primary);}
+.dp-side-item{padding:8px 22px;font-size:13px;cursor:pointer;color:var(--text-1);}
+.dp-side-item:hover{background:#eef0f5;}
+.dp-side-item.on{background:#fff;border:1px solid var(--ulti-primary);border-radius:4px;margin:0 10px;color:var(--ulti-primary);font-weight:500;}
+.dp-main{padding:18px 24px;}
+.dp-main-head{display:flex;align-items:center;gap:20px;background:#f2f4f7;padding:10px 16px;border-radius:6px;font-size:13px;margin-bottom:20px;}
+.dp-down-arrow{background:#3cc7d4;color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;}
+.dp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:20px;}
+.dp-doc{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--text-1);}
+.dp-doc-icon{width:70px;height:84px;background:#f4f6fa;border:1px solid var(--border-1);border-radius:4px;display:flex;align-items:center;justify-content:center;}
+.dp-doc:hover .dp-doc-icon{border-color:var(--ulti-primary);box-shadow:var(--shadow-1);}
+.dp-doc-name{font-size:12px;text-align:center;line-height:1.3;}
+.dp-loading,.dp-empty{color:var(--text-3);font-style:italic;padding:30px 0;}
+@media(max-width:900px){.dp-body{grid-template-columns:1fr;}}

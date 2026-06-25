@@ -1,0 +1,183 @@
+/* ============================================================================
+   Login page - mirrors screenshot 1.png
+   Two-pane layout: blue brand pane left, white login pane right.
+   ============================================================================ */
+
+.login-page {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  background: #fff;
+}
+
+.login-top-strip {
+  /* height: 22px; */
+  background: #c9d0dc;
+  flex-shrink: 0;
+}
+
+.login-shell {
+  position: relative;
+
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ---- LEFT pane ---- */
+.login-left {
+  flex: 1;
+  background: linear-gradient(180deg, #0a3d7c 0%, #134a8c 60%, #195fb0 100%);
+  color: #fff;
+  display: flex; flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+.login-left-inner { padding: 50px 60px 0; }
+
+.tcs-logo {
+  display: flex; align-items: center; gap: 16px;
+}
+.tcs-letters {
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: 60px; line-height: 1;
+  color: #fff;
+  letter-spacing: -3px;
+}
+.tcs-text {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.login-illustration {
+  width: 90%;
+  max-width: 480px;
+  margin: auto;
+  display: block;
+  opacity: 0.95;
+}
+
+.login-left-footer {
+  text-align: center;
+  padding: 24px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.login-left-footer p { margin: 2px 0; }
+
+/* ---- RIGHT pane ---- */
+.login-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  background: #fff;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  display: flex; flex-direction: column;
+  gap: 20px;
+}
+
+.ultimatix-logo {
+  width: 200px;
+  margin: 0 auto 30px;
+  display: block;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  color: var(--text-2);
+  margin-bottom: 4px;
+}
+
+.input-wrap {
+  position: relative;
+  border-bottom: 1.5px solid #6f7787;
+  display: flex; align-items: center;
+}
+.input-wrap input {
+  border: 0;
+  background: transparent;
+  width: 100%;
+  padding: 8px 50px 8px 4px;
+  font-size: 15px;
+  color: var(--ulti-dark-blue);
+  font-weight: 500;
+}
+.input-icon, .input-icon-btn, .input-icon-faded {
+  position: absolute;
+  color: var(--ulti-dark-blue);
+}
+.input-icon { right: 4px; }
+.input-icon-faded { right: 30px; color: #98a0b0; }
+.input-icon-btn {
+  right: 8px;
+  display: inline-flex;
+  padding: 4px;
+}
+
+.login-error {
+  background: #fce8e8;
+  color: #b71c1c;
+  padding: 8px 12px;
+  font-size: 13px;
+  border-radius: var(--r-sm);
+  border-left: 3px solid var(--err);
+}
+
+.login-proceed {
+  background: var(--ulti-dark-blue);
+  color: #fff;
+  padding: 12px;
+  border-radius: var(--r-sm);
+  font-size: 15px;
+  font-weight: 500;
+  margin-top: 30px;
+}
+.login-proceed:hover { background: #08316a; }
+.login-proceed:disabled { opacity: 0.6; }
+
+.login-links {
+  display: flex; justify-content: center; align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--ulti-dark-blue);
+  font-weight: 500;
+  margin-top: 8px;
+}
+.login-links span {
+  display: inline-flex; align-items: center; gap: 6px;
+  cursor: pointer;
+}
+.login-links .divider { color: #c9d0dc; }
+
+.demo-creds {
+  margin-top: 30px;
+  padding: 12px;
+  background: var(--surface-1);
+  border-radius: var(--r-sm);
+  font-size: 12px;
+  color: var(--text-2);
+  line-height: 1.5;
+  border-left: 3px solid var(--ulti-primary);
+}
+.demo-creds code {
+  background: #fff;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@media (max-width: 900px) {
+  .login-shell { flex-direction: column; }
+  .login-left { min-height: 280px; }
+  .login-left-inner { padding: 24px; }
+}

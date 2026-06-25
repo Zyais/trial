@@ -1,0 +1,331 @@
+# apps/ievolve/models.py
+from mongoengine import *
+from datetime import datetime
+
+# ====================== CHOICES ======================
+PROVIDER_CHOICES = (
+    ('Internal', 'Internal'),
+    ('Udemy', 'Udemy'),
+    ('Coursera', 'Coursera'),
+    ('LinkedIn_Learning', 'LinkedIn Learning'),
+    ('Pluralsight', 'Pluralsight'),
+    ('AWS', 'AWS'),
+    ('Microsoft', 'Microsoft'),
+    ('Google', 'Google'),
+    ('Other', 'Other'),
+)
+
+CONTENT_TYPE_CHOICES = (
+    ('web_based', 'Web Based Training'),
+    ('video', 'Video'),
+    ('quiz', 'Quiz'),
+    ('reading', 'Reading'),
+    ('scorm', 'SCORM'),
+    ('external_link', 'External Link'),
+    ('assessment', 'Assessment'),
+)
+
+
+# ====================== CORE MODELS ======================
+
+# class Level(Document):
+#     # name = StringField(required=True, unique=True, max_length=100)
+#     # min_points = IntField(required=True)
+#     # icon = URLField(blank=True)
+#     # color = StringField(max_length=20, blank=True)
+
+#     meta = {
+#         'collection': 'levels',
+#         'ordering': ['min_points']
+#     }
+
+#     def to_dict(self):
+#         return {
+#             "name": self.name,
+#             "min_points": self.min_points,
+#             "icon": self.icon,
+#             "color": self.color,
+#         }
+
+
+class UserProfile(Document):
+    """Main dashboard profile linked with Employee"""
+    employee = ReferenceField('employees.Employee', required=True, unique=True, reverse_delete_rule=CASCADE)
+    
+    level = StringField(required=True, unique=True, max_length=100)
+    learning_points = IntField(default=0)
+    total_courses = IntField(default=0)
+    total_competencies = IntField(default=0)
+    total_certifications = IntField(default=0)
+    learning_hours_last_90_days = IntField(default=0)
+    
+    compliance_status = BooleanField(default=True)
+    # last_activity = DateTimeField(default=datetime.utcnow)
+    # joined_date = DateTimeField(default=datetime.utcnow)
+
+    pending_mandatory = IntField(default=0)
+    # streak_days = IntField(default=0)
+
+    meta = {
+        'collection': 'user_profiles'
+        # 'indexes': ['employee', 'level']
+    }
+
+    def to_dict(self):
+        return {
+            "employee_id": self.employee.emp_id if self.employee else None,
+            "employee_name": self.employee.name if self.employee else None,
+            "level": self.level,   #.to_dict() if self.level else None,
+            "learning_points": self.learning_points,
+            "total_courses": self.total_courses,
+            "total_competencies": self.total_competencies,
+            "total_certifications": self.total_certifications,
+            "learning_hours_last_90_days": self.learning_hours_last_90_days,
+            "compliance_status": self.compliance_status,
+            # "last_activity": self.last_activity.isoformat() if self.last_activity else None,
+            "pending_mandatory": self.pending_mandatory,
+            # "streak_days": self.streak_days,
+        }
+
+
+class Competency(Document):
+    id = StringField(unique=True, sparse=True)
+    name = StringField(required=True, unique=True, max_length=255)
+    level = StringField(required=True, unique=True, max_length=255)
+    description = StringField()
+    category = StringField(max_length=100)
+
+    # id    todo 
+    # level   todo
+    # todo competency modules 
+    # icon = URLField(blank=True)
+
+    meta = {'collection': 'competencies'}
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "name": self.name,
+            "level": self.level,
+            "description": self.description,
+            "category": self.category,
+            # "icon": self.icon,
+        }
+
+
+class Course(Document):
+    id = StringField(unique=True, sparse=True)
+    title = StringField(required=True, max_length=500)
+    description = StringField()
+    provider = StringField(choices=PROVIDER_CHOICES, default='Internal')
+    
+    duration_hours = FloatField(default=0)
+    rating = FloatField(default=0)
+    rating_count = IntField(default=0)
+    # completions = IntField(default=0)
+    points = IntField(default=10)
+    
+    # thumbnail = URLField(blank=True)
+    # launch_url = URLField(blank=True)
+    
+    is_mandatory = BooleanField(default=False)
+    tags = ListField(StringField())
+    # prerequisites = ListField(ReferenceField('self'))
+    
+    # created_at = DateTimeField(default=datetime.utcnow)
+    # updated_at = DateTimeField(default=datetime.utcnow)
+
+    meta = {
+        'collection': 'courses',
+        'indexes': ['external_id', 'is_mandatory', 'provider']
+    }
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "title": self.title,
+            "description": self.description,
+            "provider": self.provider,
+            "duration_hours": self.duration_hours,
+            "rating": self.rating,
+            "rating_count": self.rating_count,
+            "points": self.points,
+            # "thumbnail": self.thumbnail,
+            # "launch_url": self.launch_url,
+            "is_mandatory": self.is_mandatory,
+            "tags": self.tags,
+        }
+
+
+class CourseModule(Document):
+    course = ReferenceField(Course, required=True, reverse_delete_rule=CASCADE)
+    title = StringField(required=True, max_length=300)
+    description = StringField(blank=True)
+    order = IntField(required=True, default=1)
+    
+    content_type = StringField(choices=CONTENT_TYPE_CHOICES, default='web_based')
+    duration_minutes = IntField(default=0)
+    is_required = BooleanField(default=True)
+    
+    # launch_url = URLField()
+    # thumbnail = URLField(blank=True)
+    external_content_id = StringField(blank=True) # to do change name
+
+    meta = {
+        'collection': 'course_modules',
+        'indexes': [('course', 'order')],
+        'ordering': ['order']
+    }
+
+    def to_dict(self):
+        return {
+            "title": self.title,
+            "order": self.order,
+            "content_type": self.content_type,
+            "duration_minutes": self.duration_minutes,
+            "is_required": self.is_required,
+            # "launch_url": self.launch_url,
+            # "thumbnail": self.thumbnail,
+        }
+
+
+class UserCourse(Document):
+    employee = ReferenceField('employees.Employee', required=True)
+    course = ReferenceField(Course, required=True)
+    
+    status = StringField(choices=['not_started', 'in_progress', 'completed'], default='not_started')
+    progress_percentage = IntField(default=0)
+    score = FloatField(default=0)
+    started_at = DateTimeField()
+    completed_at = DateTimeField(blank=True, null=True)
+    # last_accessed = DateTimeField(default=datetime.utcnow)
+    is_compliant = BooleanField(default=False)
+
+    meta = {
+        'collection': 'user_course',
+        'indexes': [('employee', 'course')],
+        'unique_key': ['employee', 'course']
+    }
+
+    def to_dict(self):
+        return {
+            "course": self.course.to_dict() if self.course else None,
+            "status": self.status,
+            "progress_percentage": self.progress_percentage,
+            "score": self.score,
+            "completed_at": self.completed_at.isoformat() if self.completed_at else None,
+            "is_compliant": self.is_compliant,
+        }
+
+
+# class UserModuleProgress(Document):
+#     employee = ReferenceField('employees.Employee', required=True)
+#     module = ReferenceField(CourseModule, required=True)
+    
+#     status = StringField(choices=['not_started', 'in_progress', 'completed'], default='not_started')
+#     progress_percentage = IntField(default=0)
+#     score = FloatField(default=0)
+#     started_at = DateTimeField()
+#     completed_at = DateTimeField(blank=True, null=True)
+#     last_accessed = DateTimeField(default=datetime.utcnow)
+
+#     meta = {
+#         'collection': 'user_module_progress',
+#         'indexes': [('employee', 'module')],
+#         'unique_key': ['employee', 'module']
+#     }
+
+#     def to_dict(self):
+#         return {
+#             "module": self.module.to_dict() if self.module else None,
+#             "status": self.status,
+#             "progress_percentage": self.progress_percentage,
+#             "completed_at": self.completed_at.isoformat() if self.completed_at else None,
+#         }
+
+
+class Certification(Document):
+    external_id = StringField(unique=True, sparse=True)
+    title = StringField(required=True, max_length=500)
+    vendor = StringField(required=True)
+    description = StringField()
+    # validity_months = IntField(default=36)
+    points = IntField(default=50)
+    # thumbnail = URLField(blank=True)
+    # to do: Recertification Allowed: no or yes
+    is_reimbursable = BooleanField(default=True)
+    is_external = BooleanField(default=True)
+    # todo certificate modules
+
+    meta = {'collection': 'certifications'}
+
+    def to_dict(self):
+        return {
+            "external_id": self.external_id,
+            "title": self.title,
+            "vendor": self.vendor,
+            "points": self.points,
+            # "thumbnail": self.thumbnail,
+        }
+
+
+class UserCertification(Document):
+    employee = ReferenceField('employees.Employee', required=True)
+    certification = ReferenceField(Certification, required=True)
+    
+    status = StringField(choices=['not_started', 'in_progress', 'passed', 'failed'], default='not_started')
+    # exam_date = DateField(blank=True, null=True)
+    # expiry_date = DateField(blank=True, null=True)
+    score = FloatField(blank=True, null=True)
+    # certificate_url = URLField(blank=True)
+
+    meta = {
+        'collection': 'user_certifications',
+        'indexes': [('employee', 'certification')]
+    }
+
+    def to_dict(self):
+        return {
+            "certification": self.certification.to_dict() if self.certification else None,
+            "status": self.status,
+            "score": self.score,
+            "expiry_date": self.expiry_date.isoformat() if self.expiry_date else None,
+        }
+
+
+class UserCompetency(Document):
+    employee = ReferenceField('employees.Employee', required=True)
+    competency = ReferenceField(Competency, required=True)
+    proficiency_level = IntField(default=1, min_value=1, max_value=5)
+    # evidence = StringField(blank=True)
+    # awarded_at = DateTimeField(default=datetime.utcnow)
+
+    meta = {
+        'collection': 'user_competencies',
+        'indexes': [('employee', 'competency')]
+    }
+
+    def to_dict(self):
+        return {
+            "competency": self.competency.to_dict() if self.competency else None,
+            "proficiency_level": self.proficiency_level,
+            "evidence": self.evidence,
+            "awarded_at": self.awarded_at.isoformat() if self.awarded_at else None,
+        }
+
+
+class MandatoryTrainingAssignment(Document):
+    course = ReferenceField(Course, required=True)
+    assigned_to = ListField(ReferenceField('employees.Employee'))
+    due_date = DateTimeField()
+    is_active = BooleanField(default=True)
+    # created_at = DateTimeField(default=datetime.utcnow)
+
+    meta = {'collection': 'mandatory_training_assignments'}
+
+    def to_dict(self):
+        return {
+            "course": self.course.to_dict() if self.course else None,
+            "due_date": self.due_date.isoformat() if self.due_date else None,
+            "is_active": self.is_active,
+        }
